@@ -45,7 +45,7 @@ def render(font_dir: Path, output: Path) -> None:
         "Regular", "Italic", "Medium", "MediumItalic", "SemiBold",
         "SemiBoldItalic", "Bold", "BoldItalic", "ExtraBold", "ExtraBoldItalic",
     )
-    paths = {name: font_dir / f"TishteSans-{name}-v1100.ttf" for name in style_names}
+    paths = {name: font_dir / f"TishteSans-{name}-v1200.ttf" for name in style_names}
     for path in paths.values():
         if not path.is_file(): raise FileNotFoundError(path)
     regular = paths["Regular"]
@@ -60,7 +60,7 @@ def render(font_dir: Path, output: Path) -> None:
     vertical(draw, cx - 42, 52, 302)
     label(draw, cx, 58, "Экранный характер", regular, 1100)
     draw.text((cx, 102), "Открытые формы. Крупная строчная.\nРомбовидные точки и диакритика.\nДесять согласованных начертаний.", font=face(regular, 31), fill=INK, spacing=14)
-    draw.text((cx, 248), "Версия 1.100 · SIL Open Font License 1.1", font=face(regular, 23), fill=MUTED)
+    draw.text((cx, 248), "Версия 1.200 · SIL Open Font License 1.1", font=face(regular, 23), fill=MUTED)
     line(draw, 330)
 
     mid = WIDTH // 2
@@ -80,10 +80,10 @@ def render(font_dir: Path, output: Path) -> None:
     fitted(draw, rx, 482, "N O P Q R S T U V W X Y Z", regular, cw, 53)
     fitted(draw, rx, 550, "a b c d e f g h i j k l m", regular, cw, 53)
     fitted(draw, rx, 614, "n o p q r s t u v w x y z", regular, cw, 53)
-    label(draw, rx, 687, "Расширенная латиница", regular, cw)
+    label(draw, rx, 687, "Расширенная латиница и греческие буквы", regular, cw)
     fitted(draw, rx, 730, "À Á Â Ã Ä Å Æ Ç È É Ê Ë Ñ Ö Ø Œ", regular, cw, 42)
     fitted(draw, rx, 790, "Š Ü Ý Ÿ Ž Ð Þ ß  à á â ã ä å æ ç", regular, cw, 42)
-    fitted(draw, rx, 850, "è é ê ë ñ ö ø œ š ü ý ÿ ž", regular, cw, 42)
+    fitted(draw, rx, 850, "Α Β Γ Δ Θ Λ Ξ Π Σ Φ Ψ Ω   α β γ δ ε ζ η θ ς ω", regular, cw, 42)
     line(draw, 944)
 
     split = 1030
@@ -93,7 +93,7 @@ def render(font_dir: Path, output: Path) -> None:
     fitted(draw, lx, 1110, "12.08.2026   № 147-р   2 583 640,70 ₽", regular, 900, 34)
     sx = split + 38
     label(draw, sx, 976, "Знаки и интерфейсные символы", regular, WIDTH - MARGIN - sx)
-    fitted(draw, sx, 1020, "№ ₽ $ € £ ¥ © ® ™ § ¶ • · † ‡ ※", regular, WIDTH - MARGIN - sx, 43)
+    fitted(draw, sx, 1020, "№ ₽ $ € £ ¥ © ® ™ § ¶ † ‡ ※    # ~ \x60 ^   α Ω β   м²   x₁", regular, WIDTH - MARGIN - sx, 43)
     fitted(draw, sx, 1083, "+ − × ÷ = ≠ < > ≤ ≥ ± ∞ √ ∑ ∆ µ", regular, WIDTH - MARGIN - sx, 43)
     fitted(draw, sx, 1146, "— – ‑ … « » „ “ ( ) [ ] { } / \\ @ & % ‰ °", regular, WIDTH - MARGIN - sx, 38)
     line(draw, 1238)
@@ -127,7 +127,7 @@ def render(font_dir: Path, output: Path) -> None:
         fitted(draw, x, y + 86, "Ӓӓ Ӧӧ Ӱӱ Ҥҥ Ӹӹ  0123456789", paths[name], cell_w, 27)
         fitted(draw, x, y + 127, "№ 147-р  ·  2 583,70 ₽", paths[name], cell_w, 27)
     line(draw, 1942)
-    draw.text((MARGIN + 8, 1967), "Tishte Sans · v1.100 · 425 символов · 10 начертаний · TTF + WOFF2", font=face(regular, 23), fill=MUTED)
+    draw.text((MARGIN + 8, 1967), "Tishte Sans · v1.200 · 575 символов · 10 начертаний · TTF + WOFF2", font=face(regular, 23), fill=MUTED)
     footer = "Разработчик: Сергей Якунин"
     ff = face(regular, 21); fw = draw.textbbox((0, 0), footer, font=ff)[2]
     draw.text((WIDTH - MARGIN - fw, 1969), footer, font=ff, fill=MUTED)
@@ -139,7 +139,7 @@ def render(font_dir: Path, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font-dir", type=Path, default=Path("build"))
-    parser.add_argument("--output", type=Path, default=Path("artifacts/specimens/tishte-sans-v1100-card.png"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/specimens/tishte-sans-v1200-card.png"))
     args = parser.parse_args(); render(args.font_dir, args.output)
 
 

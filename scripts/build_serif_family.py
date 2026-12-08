@@ -14,14 +14,14 @@ import subprocess
 
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib import TTFont
-from fontTools.ttLib.tables._g_l_y_f import Glyph
+from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
 
 from font_metrics_audit import load_charset
 from versioning import version_tag
 
 
 FAMILY = "Tishte Serif"
-VERSION = "1.100"
+VERSION = "1.200"
 LICENSE = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 LICENSE_URL = "https://openfontlicense.org"
 # OpenType seconds since 1904-01-01 for 2026-01-01T00:00:00Z. Keeping this
@@ -167,6 +167,51 @@ def sync_metrics(font: TTFont, metrics: dict, codepoints: list[int]) -> None:
             setattr(font[table_name], field, value)
 
 
+def fit_document_symbols(font: TTFont) -> None:
+    """Match the 1.200 additions to the existing SFD caps, x-height and figures.
+
+    Work only on base drawings. Accented Greek, Latin look-alikes, fractions
+    and inferior numerals inherit their components, without double scaling.
+    """
+    cmap, glyf, hmtx = font.getBestCmap(), font["glyf"], font["hmtx"]
+    groups = [
+        # Greek capitals use the H cap line, lowercase the x-height. Retain
+        # descenders and overshoots, and leave the host font's advances intact.
+        ("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ#^∏", 1.022, glyf[cmap[ord("H")]].yMax / 1341, 0),
+        ("αβγδεζηθικλμνξοπρςστυφχψωℓ", 1.012, glyf[cmap[ord("x")]].yMax / 940, 0),
+        ("⁰⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ", 1.018, 0.988, 940),
+        ("΄΅`~¡¤¦¬¿―‘’‚”‱′″‹›⁄℮↕∂∙∟∩∫≡", 1.018, 0.988, 670),
+        # Preserve square aspect ratios and leave ink clear of cell edges.
+        ("■□▪▫▲▼◊○●◦", 0.958, 0.958, 610),
+    ]
+    fitted = set()
+    for chars, sx, sy, axis in groups:
+        for char in chars:
+            name = cmap[ord(char)]
+            glyph = glyf[name]
+            if name in fitted or glyph.numberOfContours <= 0:
+                continue
+            fitted.add(name)
+            cx = (glyph.xMin + glyph.xMax) / 2
+            glyph.coordinates = GlyphCoordinates(
+                (round(cx + (x - cx) * sx), round(axis + (y - axis) * sy) if y >= 0 else y)
+                for x, y in glyph.coordinates
+            )
+            glyph.removeHinting()
+            glyph.recalcBounds(glyf)
+            hmtx[name] = (hmtx[name][0], glyph.xMin)
+    # FontForge can retain an independent Ohm drawing for accented Omega.
+    if glyf[cmap[ord("Ώ")]].isComposite():
+        for component in glyf[cmap[ord("Ώ")]].components:
+            if component.glyphName == "uni2126":
+                component.glyphName = cmap[ord("Ω")]
+    for name in cmap.values():
+        glyph = glyf[name]
+        if glyph.isComposite() and any(c.glyphName in fitted for c in glyph.components):
+            glyph.recalcBounds(glyf)
+            hmtx[name] = (hmtx[name][0], glyph.xMin)
+
+
 def normalize(
     path: Path,
     style: Style,
@@ -199,6 +244,7 @@ def normalize(
         for name_id, value in names.items():
             set_name(font, name_id, value)
 
+        fit_document_symbols(font)
         sync_metrics(font, metrics, codepoints)
         os2 = font["OS/2"]
         os2.fsType = 0

@@ -33,11 +33,11 @@ def description(family: str) -> str:
     )
     return (
         f"Tishte {family} is {purpose}.\n\n"
-        "It supports Meadow Mari, Hill Mari, Russian and extended Latin, including numerals, "
+        "It supports Meadow Mari, Hill Mari, Russian, modern Greek and extended Latin, including numerals, "
         "currency signs, punctuation, mathematical and document symbols.\n\n"
         f"Styles: {styles}.\n"
         "Designer: Sergey Yakunin\n"
-        "Version: 1.100\n"
+        "Version: 1.200\n"
         "License: SIL Open Font License 1.1\n"
         "Website: https://yasg1988.github.io/tishte-fonts/\n"
         "Source: https://github.com/yasg1988/tishte-fonts\n"
@@ -59,6 +59,8 @@ def build(root: Path, version: str) -> list[Path]:
                 add_bytes(target, Path(member).name, source.read(member))
             add_bytes(target, "LICENSE.txt", (root / "LICENSE.txt").read_bytes())
             add_bytes(target, "THIRD_PARTY_NOTICES.md", (root / "THIRD_PARTY_NOTICES.md").read_bytes())
+            for path in sorted((root / "docs/licensing").glob("*.txt")):
+                add_bytes(target, f"docs/licensing/{path.name}", path.read_bytes())
             specimen = root / "docs" / "images" / f"tishte-{family.lower()}-specimen.png"
             add_bytes(target, "PREVIEW.png", specimen.read_bytes())
             add_bytes(target, "README.txt", description(family).encode("utf-8"))
@@ -74,7 +76,7 @@ def build(root: Path, version: str) -> list[Path]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--version", default="1.100")
+    parser.add_argument("--version", default="1.200")
     args = parser.parse_args()
     build(args.root.resolve(), args.version)
 

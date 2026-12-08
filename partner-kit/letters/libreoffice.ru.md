@@ -19,7 +19,7 @@ New Roman; Tishte Sans содержит десять начертаний и п�
 
 - сайт: https://yasg1988.github.io/tishte-fonts/
 - исходники: https://github.com/yasg1988/tishte-fonts
-- релиз: https://github.com/yasg1988/tishte-fonts/releases/tag/v1.100
+- релиз: https://github.com/yasg1988/tishte-fonts/releases/tag/v1.200
 - пакет: {{PACKAGE_LINK_OR_ATTACHMENT}}
 
 С уважением,

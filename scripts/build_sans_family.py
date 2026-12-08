@@ -24,19 +24,20 @@ from versioning import version_tag
 
 
 FAMILY = "Tishte Sans"
-VERSION = "1.100"
+VERSION = "1.200"
 BUILD_TIMESTAMP = 3850070400
 PROJECT_URL = "https://github.com/yasg1988/tishte-fonts"
 LICENSE = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 LICENSE_URL = "https://openfontlicense.org"
 COPYRIGHT = (
     "Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). "
+    "Copyright 2026 The Arimo Project Authors (https://github.com/googlefonts/arimo). "
     "Copyright 2026 Tishte Project contributors; modified for the Tishte Project "
     "(https://github.com/yasg1988/tishte-fonts)."
 )
 DESCRIPTION = (
     "Tishte Sans is a modified version of Arimo, developed as a free screen and "
-    "interface typeface with Russian, Meadow Mari, Hill Mari and Latin coverage."
+    "interface typeface with Russian, Meadow Mari, Hill Mari, modern Greek and Latin coverage."
 )
 
 
@@ -268,15 +269,29 @@ def normalize_screen_metrics(font: TTFont) -> None:
     font["maxp"].maxSizeOfInstructions = 7
 
 
-def normalize_math_widths(font: TTFont) -> None:
+def normalize_math_widths(font: TTFont, weight: int) -> None:
     """Center common operators on one advance width for stable UI alignment."""
     cmap = font.getBestCmap()
-    operators = "+=<>±×÷−≈≠≤≥"
+    operators = "+=<>±×÷−≈≠≤≥≡∟"
     names = [cmap[ord(char)] for char in operators if ord(char) in cmap]
     if not names:
         return
     target = font["hmtx"].metrics[cmap[ord("+")]][0]
     for name in names:
+        # A full-em angle from the scaffold would overhang adjacent glyphs.
+        # Construct square arms in the same cell as the other operators.
+        if name == cmap.get(0x221F):
+            inset = 100
+            stroke = 92 + round((weight - 400) * 0.20)
+            pen = TTGlyphPen(None)
+            pen.moveTo((inset, 0))
+            for xy in [(inset, target - 2 * inset), (inset + stroke, target - 2 * inset),
+                       (inset + stroke, stroke), (target - inset, stroke), (target - inset, 0)]:
+                pen.lineTo(xy)
+            pen.closePath()
+            font["glyf"][name] = pen.glyph()
+            font["hmtx"].metrics[name] = (target, inset)
+            continue
         width, lsb = font["hmtx"].metrics[name]
         font["hmtx"].metrics[name] = (target, lsb + round((target - width) / 2))
 
@@ -403,10 +418,16 @@ def build(
         apply_tishte_tension(font)
         diamonds = diamondize(font)
         decompose_overlap_prone_components(font)
+        if 0x1F69 in codepoints and style.key == "ExtraBold":
+            # The extrapolated upright Omega touches its rough breathing at 800.
+            # Use the spare right sidebearing to separate the two ink shapes.
+            glyph = font["glyf"][font.getBestCmap()[0x1F69]]
+            base = next(c for c in glyph.components if c.glyphName == "Omega")
+            base.x += 32
         removeOverlaps(font, removeHinting=True, ignoreErrors=False)
         subset_font(font, codepoints)
         normalize_screen_metrics(font)
-        normalize_math_widths(font)
+        normalize_math_widths(font, style.weight)
         remove_tabular_digit_kerning(font)
         normalize_metadata(font, style, version)
         suffix = "" if canonical_names else f"-{tag}"

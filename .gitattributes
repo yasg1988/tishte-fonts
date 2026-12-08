@@ -7,3 +7,5 @@
 *.ps1 text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+# Keep upstream license snapshots byte-identical to the referenced versions.
+docs/licensing/*-OFL.txt -text whitespace=-blank-at-eol
