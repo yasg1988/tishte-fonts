@@ -27,7 +27,7 @@ from render_sans_card import render as render_sans_card
 from render_type_card import render as render_serif_card
 
 
-VERSION = "1.100"
+VERSION = "1.200"
 PROJECT_URL = "https://github.com/yasg1988/tishte-fonts"
 GF_LICENSE_DESCRIPTION = (
     "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
@@ -45,7 +45,7 @@ def combined_charset(root: Path, work: Path) -> tuple[Path, list[int]]:
     path = work / "googlefonts-charset.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        "# Generated union of the Tishte document set and GF Latin Core additions.\n"
+        "# Generated union of the Tishte document set and GF Latin and Greek additions.\n"
         + "\n".join(
             " ".join(f"U+{cp:04X}" for cp in codepoints[index : index + 12])
             for index in range(0, len(codepoints), 12)
@@ -212,7 +212,7 @@ def metadata(family: str, styles: tuple, category: str) -> str:
         f'category: "{category}"\n'
         'date_added: "2026-08-10"\n'
         + "".join(records)
-        + 'subsets: "cyrillic"\nsubsets: "cyrillic-ext"\n'
+        + 'subsets: "cyrillic"\nsubsets: "cyrillic-ext"\nsubsets: "greek"\n'
         + 'subsets: "latin"\nsubsets: "latin-ext"\nsubsets: "menu"\n'
         + f'source {{\n  repository_url: "{PROJECT_URL}"\n'
         + '  branch: "main"\n}\n'
@@ -228,7 +228,7 @@ def copy_documents(root: Path, destination: Path, slug: str) -> None:
         prefix = "TishteSerif" if slug == "tishte-serif" else "TishteSans"
         for path in destination.glob(f"{prefix}-*.ttf"):
             style = path.stem.split("-", 1)[1]
-            shutil.copy2(path, temporary_dir / f"{prefix}-{style}-v1100.ttf")
+            shutil.copy2(path, temporary_dir / f"{prefix}-{style}-v1200.ttf")
         large = temporary_dir / "specimen-large.png"
         if slug == "tishte-serif":
             render_serif_card(temporary_dir, large)

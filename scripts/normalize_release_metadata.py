@@ -21,7 +21,7 @@ COPYRIGHT_NOTICE = (
 DESCRIPTION = (
     "Tishte Serif is a modified version of Tinos, developed as a free "
     "Times New Roman-metric document typeface with Russian, Meadow Mari, "
-    "Hill Mari and Latin coverage."
+    "Hill Mari, modern Greek and Latin coverage."
 )
 PROJECT_URL = "https://github.com/yasg1988/tishte-fonts"
 LICENSE = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
@@ -36,7 +36,7 @@ def set_windows_english(name_table, value: str, name_id: int) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--version", default="1.100")
+    parser.add_argument("--version", default="1.200")
     args = parser.parse_args()
     root = args.root.resolve()
     tag = version_tag(args.version)

@@ -47,13 +47,13 @@ jobs:
       - name: Build and verify release archives
         run: |
           python scripts/fetch_sans_upstream.py
-          python scripts/build_release.py --version 1.100
-          python scripts/build_sans_release.py --version 1.100
-          python scripts/build_distribution.py --version 1.100
-          python scripts/build_sans_distribution.py --version 1.100
+          python scripts/build_release.py --version 1.200
+          python scripts/build_sans_release.py --version 1.200
+          python scripts/build_distribution.py --version 1.200
+          python scripts/build_sans_distribution.py --version 1.200
           cd dist
-          sha256sum --check Tishte-Serif-v1.100.zip.sha256
-          sha256sum --check Tishte-Sans-v1.100.zip.sha256
+          sha256sum --check Tishte-Serif-v1.200.zip.sha256
+          sha256sum --check Tishte-Sans-v1.200.zip.sha256
       - name: Build and audit publishing assets
         run: |
           python scripts/build_publishing_assets.py

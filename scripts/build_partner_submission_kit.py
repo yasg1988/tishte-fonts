@@ -16,16 +16,17 @@ FAMILIES = {
     "Tishte-Sans": 10,
 }
 REPORTS = (
-    "document-layout-v1100.json",
-    "fontbakery-v1100.md",
-    "fontbakery-sans-v1100.md",
-    "language-corpus-v1100.json",
-    "legal-metadata-v1100.json",
-    "opentype-v1100.json",
-    "reproducible-build-v1100.json",
-    "sans-build-v1100.json",
-    "superfamily-audit-v1100.json",
-    "unicode-normalization-v1100.json",
+    "document-layout-v1200.json",
+    "document-symbols-v1200.json",
+    "fontbakery-v1200.md",
+    "fontbakery-sans-v1200.md",
+    "language-corpus-v1200.json",
+    "legal-metadata-v1200.json",
+    "opentype-v1200.json",
+    "reproducible-build-v1200.json",
+    "sans-build-v1200.json",
+    "superfamily-audit-v1200.json",
+    "unicode-normalization-v1200.json",
 )
 
 
@@ -94,6 +95,8 @@ def build(root: Path, version: str) -> Path:
     for name in legal_files:
         entries[f"legal/{name}"] = (root / name).read_bytes()
 
+    for path in sorted((root / "docs/licensing").glob("*.txt")):
+        entries[f"legal/docs/licensing/{path.name}"] = path.read_bytes()
     partner_root = root / "partner-kit"
     for source in sorted(path for path in partner_root.rglob("*") if path.is_file()):
         relative = source.relative_to(partner_root).as_posix()
@@ -152,7 +155,7 @@ def build(root: Path, version: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--version", default="1.100")
+    parser.add_argument("--version", default="1.200")
     args = parser.parse_args()
     build(args.root.resolve(), args.version)
 

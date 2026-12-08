@@ -10,8 +10,8 @@ from zipfile import ZipFile
 
 
 FAMILIES = {
-    "Serif": ("Tishte-Serif", "tishte-serif-v1100.css", 4),
-    "Sans": ("Tishte-Sans", "tishte-sans-v1100.css", 10),
+    "Serif": ("Tishte-Serif", "tishte-serif-v1200.css", 4),
+    "Sans": ("Tishte-Sans", "tishte-sans-v1200.css", 10),
 }
 
 
@@ -97,6 +97,10 @@ def build(root: Path, version: str) -> tuple[Path, Path]:
         encoding="utf-8",
     )
 
+    for dest in (site_output, npm_output):
+        shutil.copytree(root / "docs/licensing", dest / "docs/licensing")
+    for name in ("LICENSE.txt", "THIRD_PARTY_NOTICES.md"):
+        shutil.copy2(root / name, site_output / name)
     images = site_output / "images"
     images.mkdir()
     for name in ("tishte-serif-specimen.png", "tishte-sans-specimen.png"):
@@ -114,7 +118,7 @@ def build(root: Path, version: str) -> tuple[Path, Path]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--version", default="1.100")
+    parser.add_argument("--version", default="1.200")
     args = parser.parse_args()
     build(args.root.resolve(), args.version)
 

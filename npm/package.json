@@ -1,6 +1,6 @@
 {
   "name": "@yasg1988/tishte-fonts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Tishte Serif and Tishte Sans web and desktop fonts with Mari and Cyrillic support",
   "license": "OFL-1.1",
   "author": "Sergey Yakunin",
@@ -41,6 +41,7 @@
     "*.css",
     "woff2/",
     "ttf/",
+    "docs/licensing/",
     "LICENSE.txt",
     "THIRD_PARTY_NOTICES.md",
     "README.md"

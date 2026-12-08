@@ -1,7 +1,7 @@
 # Заявки в каталоги офисных продуктов
 
 Этот документ описывает подготовку и отправку Tishte владельцам офисных
-продуктов. Пакет является надстройкой над релизом v1.100 и не изменяет
+продуктов. Пакет является надстройкой над релизом v1.200 и не изменяет
 опубликованные шрифтовые файлы, заявки Google Fonts или регистрацию Microsoft.
 
 ## Приоритет
@@ -20,15 +20,15 @@
 
 ## Сборка комплекта
 
-Сначала должны существовать официальные релизные архивы v1.100 в `dist/`.
+Сначала должны существовать официальные релизные архивы v1.200 в `dist/`.
 
 ```powershell
-python scripts/build_partner_submission_kit.py --version 1.100
-python scripts/audit_partner_submission_kit.py --version 1.100
+python scripts/build_partner_submission_kit.py --version 1.200
+python scripts/audit_partner_submission_kit.py --version 1.200
 ```
 
 Результат:
-`build/publishing/submissions/Tishte-v1.100-office-suite-kit.zip` и файл его
+`build/publishing/submissions/Tishte-v1.200-office-suite-kit.zip` и файл его
 SHA-256. Сборщик берёт бинарники непосредственно из двух релизных ZIP и не
 перекомпилирует шрифты.
 

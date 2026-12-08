@@ -19,8 +19,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
-    output = args.output or root / "artifacts" / "specimens" / "tishte-sans-v1100-screen-audit.png"
-    paths = {style: root / "build" / f"TishteSans-{style}-v1100.ttf" for style in ("Regular", "Medium", "SemiBold", "Bold", "ExtraBold")}
+    output = args.output or root / "artifacts" / "specimens" / "tishte-sans-v1200-screen-audit.png"
+    paths = {style: root / "build" / f"TishteSans-{style}-v1200.ttf" for style in ("Regular", "Medium", "SemiBold", "Bold", "ExtraBold")}
     canvas = Image.new("RGB", (1920, 1280), "#eef1f3")
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 0, 1920, 124), fill="#13202b")

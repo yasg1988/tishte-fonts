@@ -1,5 +1,8 @@
 Tinos Project Authors — upstream font software
 https://github.com/googlefonts/tinos
 
+Arimo Project Authors — upstream font software
+https://github.com/googlefonts/arimo
+
 Tishte Project contributors — modified font software and review tooling
 https://github.com/yasg1988/tishte-fonts

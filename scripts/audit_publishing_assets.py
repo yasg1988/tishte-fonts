@@ -43,7 +43,7 @@ def audit(root: Path) -> None:
     metadata = json.loads((package / "package.json").read_text(encoding="utf-8"))
     expected = {
         "name": "@yasg1988/tishte-fonts",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "license": "OFL-1.1",
     }
     for key, value in expected.items():
@@ -59,7 +59,7 @@ def audit(root: Path) -> None:
 
     submissions = publishing / "submissions"
     for family, expected_styles in (("Serif", 4), ("Sans", 10)):
-        bundle = submissions / f"Tishte-{family}-v1.100-catalog.zip"
+        bundle = submissions / f"Tishte-{family}-v1.200-catalog.zip"
         with ZipFile(bundle) as source:
             names = source.namelist()
         font_names = [name for name in names if name.endswith(".ttf")]

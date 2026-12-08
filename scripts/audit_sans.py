@@ -43,7 +43,7 @@ def features(font: TTFont, table: str) -> set[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--version", default="1.100")
+    parser.add_argument("--version", default="1.200")
     args = parser.parse_args()
     root = args.root.resolve()
     tag = version_tag(args.version)
@@ -58,7 +58,7 @@ def main() -> int:
             missing_tables = sorted(REQUIRED_TABLES - set(font.keys()))
             names = {name_id: font["name"].getDebugName(name_id) for name_id in (0, 1, 2, 4, 5, 6, 9, 10, 13, 14, 16, 17)}
             digits = [font["hmtx"].metrics[cmap[ord(char)]][0] for char in "0123456789"]
-            operators = [font["hmtx"].metrics[cmap[ord(char)]][0] for char in "+=<>±×÷−≈≠≤≥"]
+            operators = [font["hmtx"].metrics[cmap[ord(char)]][0] for char in "+=<>±×÷−≈≠≤≥≡∟"]
             gsub = features(font, "GSUB")
             gpos = features(font, "GPOS")
             no_variations = not any(table in font for table in ("fvar", "gvar", "HVAR", "MVAR"))
